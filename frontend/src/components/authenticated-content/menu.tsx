@@ -1,11 +1,15 @@
-import MenuProfile from "./menu-profile";
+import dynamic from "next/dynamic";
+import MenuProfileSkeleton from "./menu-profile-skeleton";
 import Nav from "./Nav";
 import Link from "next/link";
 import { UserDataDto } from "@/dtos/user-data.dto";
 import { PlusCircleIcon } from "lucide-react";
 import CreateEventDialog from "./create-event-dialog";
 import { RolesProvider } from "@/store/roles-context";
-
+const MenuProfile = dynamic(() => import("./menu-profile"), {
+  loading: () => <MenuProfileSkeleton />,
+  ssr: false,
+});
 export default function Menu({
     mobile,
     onLinkClick,
