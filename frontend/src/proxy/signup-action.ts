@@ -3,8 +3,6 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 export async function signupAction(formData: FormData) {
-
-
   const mappedFormData = new FormData();
 
   // Mapping frontend fields to backend fields
@@ -21,17 +19,19 @@ export async function signupAction(formData: FormData) {
   const categories = formData.getAll("categories");
   if (categories.length > 0) {
     // Ensure categories is always an array, even for a single selection
-    (Array.isArray(categories) ? categories : [categories]).forEach((category) =>
-      mappedFormData.append("categories", category as string)
+    (Array.isArray(categories) ? categories : [categories]).forEach(
+      (category) => mappedFormData.append("categories", category as string)
     );
   }
 
-
   try {
-    const createResponse = await fetch(`${process.env.BACKEND_URL}/auth/signUp`, {
-      method: "POST",
-      body: mappedFormData,
-    });
+    const createResponse = await fetch(
+      `${process.env.BACKEND_URL}/auth/signUp`,
+      {
+        method: "POST",
+        body: mappedFormData,
+      }
+    );
 
     if (!createResponse.ok) {
       const errorResponse = await createResponse.text(); // Capture the error message
@@ -41,10 +41,13 @@ export async function signupAction(formData: FormData) {
     const createResponseData = await createResponse.json();
     const token = createResponseData.access_token;
 
- 
-
-    const cookieStore = cookies();
-    cookieStore.set("token", token, { maxAge: 259200, path: "/" });
+    cookies().set("token", token, {
+      maxAge: 60 * 60 * 24 * 3,
+      path: "/",
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+    });
 
     // create cookie and redirect to discover page
   } catch (error: any) {

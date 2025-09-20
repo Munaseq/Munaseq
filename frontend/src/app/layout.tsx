@@ -20,7 +20,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html dir="rtl">
+        <html lang="ar" dir="rtl">
             <body className={rubik.className}>{children}</body>
         </html>
     );
